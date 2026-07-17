@@ -22,6 +22,6 @@
 
 use ("chrome-burger-db");
 db.orders.find(
-  { first_name: "Jane", last_name: "Doe" },
-  { _id: 0, order_date: 1, total_price: 1 }
-);
+  { staff_name: "Jane Doe" }, 
+  { order_date: 1, total_price: 1, _id: 0 }
+) 
