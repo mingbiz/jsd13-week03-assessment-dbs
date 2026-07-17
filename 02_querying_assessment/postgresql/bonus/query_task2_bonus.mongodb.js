@@ -16,8 +16,8 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:I have to use the chrome-burger-db database and query the orders collection to find all documents where the staff_name is "Jane Doe". 
-//I will use the find() method to filter the documents and project only the order_date and total_price fields, excluding the _id field from the results.
+// Your thinking:I have to use the chrome-burger-db database and query the staff collection to find all documents where the role is 'Cook'.
+// I will use the find() method to filter the documents and project only the first_name and last_name fields, excluding the _id field from the results.
 //
 use ("chrome-burger-db");
 db.staff.find(
