@@ -16,5 +16,11 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:
-//
+// Your thinking: I need to query the ingredients collection in the chrome-burger-db database to find all ingredients that have a stock_level of 100.00 or more. 
+// I will use the find() method to filter the documents based on the stock_level field and return all fields for those ingredients.       
+
+use ("chrome-burger-db");
+db.ingredients.find(
+  { stock_level: { $gte: 100.00 } }
+);  
+

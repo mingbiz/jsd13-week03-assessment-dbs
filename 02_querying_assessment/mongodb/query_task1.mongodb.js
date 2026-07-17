@@ -16,5 +16,11 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:
-//
+// Your thinking: I have to use the chrome-burger-db database and query the menu_items collection to find all documents where the price is less than 10.00. 
+//I will use the find() method to filter the documents based on the price condition and project only the name and price fields, excluding the _id field from the results.
+
+use ("chrome-burger-db");
+db.menu_items.find(
+  { price: { $lt: 10.00 } },
+  { _id: 0, name: 1, price: 1 }
+);

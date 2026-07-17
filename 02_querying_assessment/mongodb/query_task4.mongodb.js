@@ -17,5 +17,16 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:
-//
+// Your thinking: I need to query the orders collection in the chrome-burger-db database to calculate the total revenue generated from all orders. 
+// I will use the aggregate() method with the $group stage to sum up the total_price field across all documents. 
+// The result will be a single document with a field named total_revenue that contains the calculated sum.
+
+use ("chrome-burger-db");
+db.orders.aggregate([
+  {
+    $group: {
+        _id: null,
+        total_revenue: { $sum: "$total_price" }
+    }
+  }
+]);
