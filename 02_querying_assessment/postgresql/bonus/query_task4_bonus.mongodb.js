@@ -18,5 +18,30 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:
-//
+// Your thinking: I need to use the aggregation framework to join the ingredients collection with the suppliers collection using $lookup. 
+// I will then filter the results to find ingredients that depend on 'Freshest Farm Produce' and return only the ingredient names.
+use ("chrome-burger-db");
+db.ingredients.aggregate([
+  {
+    $lookup: {
+      from: "suppliers",
+      localField: "supplier_id",
+      foreignField: "_id",
+      as: "supplier_info"
+    }
+  },
+  {
+    $unwind: "$supplier_info"
+  },
+  {
+    $match: {
+      "supplier_info.name": "Freshest Farm Produce"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: 1
+    }
+  }
+]);

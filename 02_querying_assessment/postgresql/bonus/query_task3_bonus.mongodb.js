@@ -18,5 +18,21 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:
+// Your thinking: I need to use the aggregation framework to group orders by staff member and count them.
+// I will use the $group stage to aggregate the data and the $sort stage to order the results.
 //
+use ("chrome-burger-db");
+db.orders.aggregate([
+  {
+    $group: {
+      _id: {
+        first_name: "$staff_first_name",
+        last_name: "$staff_last_name"
+      },
+      total_orders: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { total_orders: -1 }
+  }
+]);
