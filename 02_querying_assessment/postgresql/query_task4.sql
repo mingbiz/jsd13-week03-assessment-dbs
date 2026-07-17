@@ -16,5 +16,13 @@
 -- involved, and what SQL concepts you plan to use.
 -- Write in English or Thai. Do not skip this step.
 --
--- Your thinking:
---
+-- Your thinking: I need to retrieve the names of all ingredients that are supplied by 'Freshest Farm Produce'.
+-- The relevant tables for this task are the Suppliers and Ingredients tables.
+-- I will use a JOIN operation to combine the Suppliers and Ingredients tables based on the supplier_id column.
+-- I will then filter the results to only include ingredients supplied by 'Freshest Farm Produce'.
+
+SELECT i.name AS ingredient_name
+FROM Ingredients i
+JOIN Suppliers s ON i.supplier_id = s.supplier_id
+WHERE s.name = 'Freshest Farm Produce';
+

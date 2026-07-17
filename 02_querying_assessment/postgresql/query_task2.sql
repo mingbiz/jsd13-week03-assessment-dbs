@@ -16,5 +16,9 @@
 -- involved, and what SQL concepts you plan to use.
 -- Write in English or Thai. Do not skip this step.
 --
--- Your thinking:
+-- Your thinking: I need to retrieve the first and last names of all staff members whose role is 'Cook'. 
+-- The relevant table for this task is the Staff table, which contains columns for staff_id, first_name, last_name, and role. 
+-- I will use a SELECT statement to choose the first_name and last_name columns and apply a WHERE clause to filter the results to only include staff members where the role is 'Cook'. 
+--This will allow me to generate a contact list of all cooks in the kitchen.
 --
+SELECT first_name, last_name FROM Staff WHERE role = 'Cook';
